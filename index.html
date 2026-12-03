@@ -152,9 +152,47 @@
 :root[data-theme="light"] .cable-card{background:linear-gradient(135deg,#f8f4e8,#fff);border-color:#d4af37}
 :root[data-theme="light"] .cable-label{color:#0a1f44}
 :root[data-theme="light"] .cable-hint{color:#333;background:rgba(212,175,55,0.15)}
+
+/* ============ GATE OVERLAY ============ */
+#vva-gate{position:fixed;inset:0;background:linear-gradient(160deg,#0A1F44 0%,#16306A 55%,#8B0000 130%);display:flex;align-items:center;justify-content:center;z-index:99999;padding:20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+#vva-gate::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(242,183,1,.10) 0%,transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(220,20,60,.12) 0%,transparent 55%);pointer-events:none}
+#vva-gate .gate-card{position:relative;background:#fff;border:3px solid #F2B701;border-radius:14px;padding:30px 26px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,0.5);text-align:center}
+#vva-gate .badge{display:inline-block;width:80px;height:80px;border-radius:50%;background:#CC0000;color:#fff;font-size:28px;font-weight:bold;line-height:80px;margin-bottom:16px;font-family:Cambria,Georgia,serif;letter-spacing:1px}
+#vva-gate h1{font-size:19px;color:#0A1F44;margin-bottom:6px;font-family:Cambria,Georgia,serif;font-weight:bold}
+#vva-gate h1 span{color:#CC0000;display:block;font-size:14px;margin-top:4px;letter-spacing:1.5px}
+#vva-gate .sub{color:#555;font-size:12.5px;margin-bottom:18px;line-height:1.5}
+#vva-gate input[type=password]{width:100%;padding:12px 14px;font-size:16px;border:2px solid #ddd;border-radius:8px;text-align:center;letter-spacing:3px;text-transform:uppercase;outline:none;transition:border-color 0.2s}
+#vva-gate input[type=password]:focus{border-color:#0A1F44}
+#vva-gate button.gate-primary{width:100%;margin-top:12px;padding:13px;font-size:15px;font-weight:bold;letter-spacing:1px;background:#0A1F44;color:#fff;border:none;border-radius:8px;cursor:pointer;transition:transform 0.1s,background 0.2s}
+#vva-gate button.gate-primary:hover{background:#16306A}
+#vva-gate button.gate-primary:active{transform:translateY(1px)}
+#vva-gate .err{margin-top:10px;color:#CC0000;font-size:13px;font-weight:bold;min-height:18px}
+#vva-gate .hint{margin-top:14px;font-size:11px;color:#777;line-height:1.6}
+#vva-gate .hint code{background:#f3f3f3;padding:2px 7px;border-radius:4px;font-family:Monaco,monospace;color:#CC0000;font-weight:bold}
+body.vva-locked{overflow:hidden}
+body.vva-locked>*:not(#vva-gate){filter:blur(8px);pointer-events:none;user-select:none}
+#vva-lock-btn{position:fixed;top:12px;right:12px;z-index:9998;background:rgba(10,31,68,0.85);color:#fff;border:1px solid #F2B701;border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;font-weight:bold;letter-spacing:0.5px}
+#vva-lock-btn:hover{background:#CC0000}
 </style>
 </head>
 <body>
+<!-- ============ LOGIN GATE ============ -->
+<div id="vva-gate" role="dialog" aria-label="Portal Login">
+  <div class="gate-card">
+    <div class="badge">VVA</div>
+    <h1>VVA SOUND &amp; LIGHT<span>// FOH TECH PORTAL</span></h1>
+    <div class="sub">Internal use only · Tech crew &amp; operator certification<br>Wayne Jordan · Ball Charter · v4.0</div>
+    <input type="password" id="vva-gate-code" placeholder="ACCESS CODE" autocomplete="off" aria-label="Access code" maxlength="20">
+    <button id="vva-gate-btn" class="gate-primary" type="button">UNLOCK PORTAL</button>
+    <div class="err" id="vva-gate-err">&nbsp;</div>
+    <div class="hint">
+      Codes: <code>BALL101</code> · <code>SCOUT</code> · <code>WAYNE</code><br>
+      <span style="opacity:.7;">Session persists until you sign out</span>
+    </div>
+  </div>
+</div>
+<button id="vva-lock-btn" type="button" style="display:none;">🔒 Lock</button>
+
 
 <header>
   <div class="brand">
@@ -867,6 +905,47 @@
     var k=cb.getAttribute('data-s'); if(st[k])cb.checked=true;
     cb.addEventListener('change',function(){var cur=ls();cur[k]=cb.checked;ss(cur);});
   });
+})();
+</script>
+
+<script>
+(function(){
+  var VALID = ['BALL101','SCOUT','WAYNE'];
+  var KEY = 'vva_unlocked_v4';
+  var g = document.getElementById('vva-gate');
+  var lockBtn = document.getElementById('vva-lock-btn');
+  var codeIn = document.getElementById('vva-gate-code');
+  var goBtn = document.getElementById('vva-gate-btn');
+  var errEl = document.getElementById('vva-gate-err');
+  function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+  function unlock(){
+    g.style.display='none';
+    document.body.classList.remove('vva-locked');
+    lockBtn.style.display='block';
+    lsSet(KEY,'1');
+  }
+  function lock(){
+    g.style.display='flex';
+    document.body.classList.add('vva-locked');
+    lockBtn.style.display='none';
+    codeIn.value='';
+    errEl.textContent=' ';
+    lsDel(KEY);
+    setTimeout(function(){codeIn.focus();},50);
+  }
+  goBtn.addEventListener('click',function(){
+    var code=(codeIn.value||'').trim().toUpperCase();
+    if(VALID.indexOf(code)!==-1){unlock();}
+    else{errEl.textContent='Invalid code. Try BALL101.';}
+  });
+  codeIn.addEventListener('keypress',function(e){
+    if(e.key==='Enter'){goBtn.click();}
+  });
+  lockBtn.addEventListener('click',lock);
+  if(lsGet(KEY)==='1'){unlock();}
+  else{document.body.classList.add('vva-locked');setTimeout(function(){codeIn.focus();},50);}
 })();
 </script>
 </body>
