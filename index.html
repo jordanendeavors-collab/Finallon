@@ -199,7 +199,7 @@ body.vva-locked>*:not(#vva-gate){filter:blur(8px);pointer-events:none;user-selec
     <div class="logo">VVA</div>
     <div>
       <h1>VVA SOUND &amp; LIGHT SETUP</h1>
-      <div class="sub">Ball Charter School · FOH rig configuration · Rev 2026-12-16 v7 · All step photos annotated · Banana plugs fixed · Disino cable spec</div>
+      <div class="sub">Ball Charter School · FOH rig configuration · Rev 2026-12-16 v8 · Signal chain diagram + inventory table synced</div>
     </div>
   </div>
   <div class="ctrls">
@@ -262,7 +262,7 @@ body.vva-locked>*:not(#vva-gate){filter:blur(8px);pointer-events:none;user-selec
   <text x="340" y="292" text-anchor="middle" fill="#C89600" font-size="9" font-style="italic">PHANTOM: OFF</text>
   <path d="M 440 230 Q 470 230 495 230" stroke="#DC143C" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
   <rect x="450" y="212" width="26" height="18" rx="3" fill="#DC143C"/><text x="463" y="225" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">4</text>
-  <text x="463" y="258" text-anchor="middle" fill="#DC143C" font-size="9" font-weight="bold">2× XLR</text>
+  <text x="463" y="258" text-anchor="middle" fill="#DC143C" font-size="9" font-weight="bold">2× 1/4" TRS</text>
   <rect x="495" y="170" width="180" height="130" rx="6" fill="#0a3d62" stroke="#C89600" stroke-width="2"/>
   <text x="585" y="190" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">dbx 1066</text>
   <text x="585" y="206" text-anchor="middle" fill="#9CD3FF" font-size="9">Comp / Limit / Gate</text>
@@ -273,7 +273,7 @@ body.vva-locked>*:not(#vva-gate){filter:blur(8px);pointer-events:none;user-selec
   <text x="585" y="282" text-anchor="middle" fill="#C89600" font-size="9" font-style="italic">+4 dBu · 1/4" OUT</text>
   <path d="M 675 240 Q 700 240 720 240" stroke="#DC143C" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
   <rect x="680" y="222" width="26" height="18" rx="3" fill="#DC143C"/><text x="693" y="235" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">5</text>
-  <text x="693" y="268" text-anchor="middle" fill="#DC143C" font-size="9" font-weight="bold">2× 1/4"→RCA</text>
+  <text x="693" y="268" text-anchor="middle" fill="#DC143C" font-size="9" font-weight="bold">1× Disino XLR→RCA</text>
   <rect x="720" y="180" width="200" height="120" rx="6" fill="#8B0000" stroke="#ffd700" stroke-width="3"/>
   <text x="820" y="200" text-anchor="middle" fill="#ffd700" font-size="12" font-weight="bold">★ HARMAN KARDON AVR30</text>
   <text x="820" y="216" text-anchor="middle" fill="#9CD3FF" font-size="9">Power amp · ~70W/ch @ 8Ω</text>
@@ -867,12 +867,12 @@ body.vva-locked>*:not(#vva-gate){filter:blur(8px);pointer-events:none;user-selec
   <h2>Cable Inventory</h2>
   <table class="tt">
     <tr><th>Cable</th><th>Count</th><th>Use</th></tr>
-    <tr><td>XLR (short/standard)</td><td>8</td><td>Rcvr→Mackie (2), Mackie→dbx (2), spares (4)</td></tr>
+    <tr><td>XLR (short/standard)</td><td>8</td><td>Rcvr→Mackie (2), spares (4) · [now only 6 XLR needed — Mackie→dbx switched to 1/4" TRS]</td></tr>
     <tr><td>XLR (extra)</td><td>2</td><td>Backup at tech rehearsal</td></tr>
-    <tr><td>1/4" TRS cable + 1/4"→RCA adapter</td><td>2 pair</td><td>dbx 1/4" OUT → AVR30 AUX IN RCA</td></tr>
-    <tr><td>Speaker cable (18AWG+ bare wire or banana)</td><td>2</td><td>AVR30 FRONT A binding posts → Squier 1/4" in</td></tr>
+    <tr><td>Disino dual XLR-F→RCA · <span style="color:#C89600">(have it, 5 ft)</span></td><td>1</td><td>dbx 1/4" OUT → AVR30 AUX IN RCA</td></tr>
+    <tr><td>Banana-to-1/4" speaker cable <span style="color:#C89600">(have them)</span></td><td>2</td><td>AVR30 FRONT A binding posts → Squier 1/4" in</td></tr>
     <tr><td>Stereo 1/8" → 2× 1/4" TS</td><td>1</td><td>Phone/laptop → Mackie Ch 13 + 14</td></tr>
-    <tr style="background:#fff8e8;"><td colspan="3"><strong>NEEDED:</strong> 2× 1/4"-to-RCA adapters (Amazon ~$10 pair). 2× banana-plug-to-1/4"-TS speaker cables (or strip bare wire into binding posts).</td></tr>
+    <tr style="background:#fff8e8;"><td colspan="3"><strong style="color:#2ea043;">HAVE IT:</strong> Disino dual XLR-F→RCA cable (5 ft) handles dbx→AVR30. Banana-to-1/4" speaker cables (×2) handle AVR30→Squiers. No more shopping.</td></tr>
   </table>
   <h2>Deep-Backup Chain</h2>
   <p style="color:var(--ink-dim);font-size:13px;">If primary rig dies mid-event: old 8-ch powered mixer (offstage) + original 4-ch Phenyx wireless. Hookup simpler, no dbx safety. Last resort only.</p>
@@ -884,7 +884,7 @@ body.vva-locked>*:not(#vva-gate){filter:blur(8px);pointer-events:none;user-selec
   <div id="hs-det"></div>
 </div>
 
-<footer>VVA Sound and Light Setup · offline · Ball Charter School · Rev 2026-12-16 v7 · All step photos annotated · Banana plugs fixed · Disino cable spec</footer>
+<footer>VVA Sound and Light Setup · offline · Ball Charter School · Rev 2026-12-16 v8 · Signal chain diagram + inventory table synced</footer>
 
 <script>
 (function(){
