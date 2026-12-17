@@ -5,12 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=4.0">
 <title>VVA Sound and Light Setup</title>
 <style>
-  :root {
-    --bg:#0f0f14; --panel:#1a1a24; --panel-2:#22222e;
-    --ink:#f4f4f7; --ink-dim:#a7a7b3;
-    --red:#CC0000; --red-dk:#8B0000;
-    --navy:#0A1F44; --topaz:#D4A737; --green:#2ea043;
-  }
+  :root {--bg:#0f0f14;--panel:#1a1a24;--ink:#f4f4f7;--ink-dim:#a7a7b3;--red:#CC0000;--navy:#0A1F44;--topaz:#D4A737;--green:#2ea043}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,Arial,sans-serif;font-size:16px;line-height:1.4}
   header{background:linear-gradient(90deg,var(--navy),var(--red));padding:12px 16px;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,0.5)}
@@ -25,7 +20,6 @@
   .step-h{display:flex;align-items:center;gap:12px;margin-bottom:8px}
   .step-n{background:var(--navy);color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18pt;font-family:Cambria;font-weight:bold;flex-shrink:0}
   .step-t{font-family:Cambria,Georgia,serif;font-size:14pt;color:var(--topaz);line-height:1.1}
-  .step-sub{color:var(--ink-dim);font-size:10pt;margin:-4px 0 10px 52px}
   .do,.warn{padding:10px 12px;border-radius:4px;margin:8px 0}
   .do{background:rgba(46,160,67,0.12);border-left:4px solid var(--green)}
   .do h4{color:var(--green);margin:0 0 6px 0;font-size:11pt;letter-spacing:.5pt;text-transform:uppercase}
@@ -36,148 +30,130 @@
   .chk{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--ink-dim);font-size:10pt}
   .chk input{width:18px;height:18px}
   b{color:#fff}
-  @media print{
-    body{background:#fff;color:#000;font-size:12pt}
-    header{position:static;background:#fff;color:#000;border-bottom:4px solid #CC0000}
-    header h1{color:#0A1F44}
-    header .sub{color:#555}
-    .step{page-break-inside:avoid;background:#fff;border:1px solid #999;border-left:6px solid #CC0000}
-    .step-t,.chain h2{color:#8B0000}
-    .chain{background:#fef;border:2px solid #D4A737}
-    .do{background:#eaf5ea;border-left:4px solid #2e7d32}
-    .warn{background:#fdecea;border-left:4px solid #8B0000}
-    .do h4{color:#2e7d32}
-    .warn h4{color:#8B0000}
-    .ink-dim,.step-sub{color:#555}
-    b{color:#000}
-  }
+  @media print{body{background:#fff;color:#000}.step{background:#fff;border:1px solid #999;page-break-inside:avoid}.step-t,.chain h2{color:#8B0000}.chain{background:#fef}.do{background:#eaf5ea}.warn{background:#fdecea}b{color:#000}}
 </style>
 </head>
 <body>
 <header>
   <h1>VVA SOUND & LIGHT SETUP</h1>
-  <div class="sub">Ball Charter School · Rev 2026-12-16 v11 · RIG RESET — tonight's show</div>
+  <div class="sub">Ball Charter School · Rev 2026-12-16 v12 · Minimal rig — wireless → Mackie → 3 speakers</div>
 </header>
 <main>
 
 <div class="chain">
-  <h2>Signal chain (top to bottom)</h2>
+  <h2>Signal chain (all wireless, Mackie only, 3 speakers)</h2>
   <ol>
-    <li><b>5 Shure wireless receivers</b> → Mackie <b>MIC 1-5</b> XLR</li>
-    <li><b>SM57 front mic</b> → Mackie <b>MIC 6</b> XLR</li>
-    <li><b>Music source</b> → Mackie <b>CH 13 + 14</b> (1/4" LINE)</li>
-    <li>Mackie <b>MAIN OUT L</b> XLR → <b>Main Speaker #1</b> (audience LEFT)</li>
-    <li>Mackie <b>MAIN OUT R</b> XLR → <b>Main Speaker #2</b> (audience RIGHT)</li>
+    <li><b>Wireless Receiver #1</b> XLR OUT → Mackie <b>MIC 1</b></li>
+    <li><b>Wireless Receiver #2</b> XLR OUT → Mackie <b>MIC 2</b></li>
+    <li><b>Wireless Receiver #3</b> XLR OUT → Mackie <b>MIC 3</b></li>
+    <li><b>Wireless Receiver #4</b> XLR OUT → Mackie <b>MIC 4</b></li>
+    <li><b>Wireless Receiver #5</b> XLR OUT → Mackie <b>MIC 5</b></li>
+    <li><b>Music source</b> (phone/laptop) → Mackie <b>CH 13 + 14</b> (1/4" LINE)</li>
+    <li>Mackie <b>MAIN OUT L</b> → <b>Left Speaker</b> (audience left)</li>
+    <li>Mackie <b>MAIN OUT R</b> → <b>Right Speaker</b> (audience right)</li>
+    <li>Mackie <b>MONO OUT</b> → <b>Center Speaker</b></li>
   </ol>
-  <p style="margin:10px 0 0;color:var(--ink-dim);font-size:11pt"><b>What's dropped:</b> dbx 1066, AVR30, MICNAUX, Phenyx. Column PAs are powered — no amp needed.</p>
+  <p style="margin:10px 0 0;color:var(--ink-dim);font-size:11pt">No dbx. No AVR30. No SM57. Just wireless → mixer → 3 powered speakers.</p>
 </div>
 
 <div class="step">
   <div class="step-h"><div class="step-n">1</div><div class="step-t">Set up the 5 Shure wireless receivers</div></div>
   <div class="do"><h4>Do this</h4><ol>
-    <li>Rack the 5 Shure ULXS4 receivers (HH Mic & Lav #1-#5).</li>
+    <li>Rack the 5 Shure ULXS4 receivers (HH Mic & Lav #1–#5).</li>
     <li>Screw both antennas onto each receiver.</li>
-    <li>Plug each receiver's power supply into wall. Press POWER.</li>
-    <li>Turn on one bodypack. Confirm RF + AUDIO lights on its paired receiver.</li>
+    <li>Plug each receiver's power supply into the wall. Press POWER.</li>
+    <li>Turn on one bodypack/handheld. Confirm RF + AUDIO lights on its paired receiver.</li>
     <li>Repeat for each pack.</li>
   </ol></div>
-  <label class="chk"><input type="checkbox"> I finished Step 1 · buddy checked</label>
+  <label class="chk"><input type="checkbox"> I finished Step 1</label>
 </div>
 
 <div class="step">
-  <div class="step-h"><div class="step-n">2</div><div class="step-t">Wireless receivers → Mackie MIC 1-5</div></div>
-  <div class="step-sub">Each receiver gets its own Mackie channel.</div>
+  <div class="step-h"><div class="step-n">2</div><div class="step-t">Wireless receivers → Mackie MIC 1–5</div></div>
   <div class="do"><h4>Do this</h4><ol>
     <li>XLR cable: Receiver #1 <b>XLR OUT</b> → Mackie <b>MIC 1</b> XLR IN. Click both ends.</li>
-    <li>Repeat for #2 → MIC 2, #3 → MIC 3, #4 → MIC 4, #5 → MIC 5.</li>
-    <li>On the Mackie, each channel: PAN center, EQ flat (12 o'clock), GAIN 9 o'clock to start.</li>
+    <li>Repeat: #2 → MIC 2, #3 → MIC 3, #4 → MIC 4, #5 → MIC 5.</li>
+    <li>On each Mackie channel: PAN center, EQ flat (12 o'clock), GAIN at 9 o'clock to start.</li>
   </ol></div>
-  <div class="warn"><h4>Watch out</h4>Match the number on the receiver to the Mackie channel number. If HH Mic #3 is on Mackie CH 2, you'll be hunting for the wrong actor.</div>
-  <label class="chk"><input type="checkbox"> I finished Step 2 · buddy checked</label>
+  <div class="warn"><h4>Watch out</h4>Match receiver number to Mackie channel number. HH #3 → MIC 3. Don't scramble them or you'll hunt for the wrong actor.</div>
+  <label class="chk"><input type="checkbox"> I finished Step 2</label>
 </div>
 
 <div class="step">
-  <div class="step-h"><div class="step-n">3</div><div class="step-t">SM57 front mic → Mackie MIC 6</div></div>
-  <div class="step-sub">Front-of-stage pickup for the ensemble.</div>
-  <div class="do"><h4>Do this</h4><ol>
-    <li>Set SM57 on its stand at the front of the stage.</li>
-    <li>Plug the 25 ft XLR cable into the SM57.</li>
-    <li>Run the cable neatly off-stage to the Mackie.</li>
-    <li>Other end into Mackie <b>MIC 6</b> XLR IN. Click both ends.</li>
-  </ol></div>
-  <div class="warn"><h4>Watch out</h4>No phantom power needed — SM57 is dynamic.</div>
-  <label class="chk"><input type="checkbox"> I finished Step 3 · buddy checked</label>
-</div>
-
-<div class="step">
-  <div class="step-h"><div class="step-n">4</div><div class="step-t">Music source → Mackie CH 13 + 14</div></div>
+  <div class="step-h"><div class="step-n">3</div><div class="step-t">Music source → Mackie CH 13 + 14</div></div>
   <div class="do"><h4>Do this</h4><ol>
     <li>Phone/laptop headphone jack → 3.5mm-to-dual-1/4" TS cable.</li>
-    <li>Left (white) 1/4" plug → Mackie <b>CH 13</b> LINE IN (1/4" jack on back panel).</li>
-    <li>Right (red) 1/4" plug → Mackie <b>CH 14</b> LINE IN.</li>
+    <li>White/left 1/4" plug → Mackie <b>CH 13</b> LINE IN.</li>
+    <li>Red/right 1/4" plug → Mackie <b>CH 14</b> LINE IN.</li>
     <li>Pan CH 13 full LEFT, pan CH 14 full RIGHT.</li>
   </ol></div>
-  <label class="chk"><input type="checkbox"> I finished Step 4 · buddy checked</label>
+  <label class="chk"><input type="checkbox"> I finished Step 3</label>
 </div>
 
 <div class="step">
-  <div class="step-h"><div class="step-n">5</div><div class="step-t">Mackie MAIN OUT L → Main Speaker #1 (audience LEFT)</div></div>
+  <div class="step-h"><div class="step-n">4</div><div class="step-t">Mackie MAIN OUT L → Left Speaker</div></div>
   <div class="do"><h4>Do this</h4><ol>
-    <li>Long XLR cable: Mackie <b>MAIN OUT L</b> (XLR jack, back panel, top-left area) → Main Speaker #1 <b>CH1 or CH2 XLR INPUT</b>.</li>
-    <li>On the speaker, set that channel's <b>MIC/GTR/LINE switch to LINE</b>.</li>
-    <li>Click both ends of the XLR.</li>
-    <li>Set Main Speaker #1 CH2-6 knobs to <b>0</b>. Master knob at <b>12 o'clock</b>.</li>
+    <li>Long XLR cable: Mackie <b>MAIN OUT L</b> (XLR, back panel top area) → Left Speaker <b>CH1 XLR INPUT</b>.</li>
+    <li>On the Left Speaker, set CH1 switch to <b>LINE</b> (not MIC).</li>
+    <li>CH2–6 knobs to <b>0</b>. Master at <b>12 o'clock</b>.</li>
   </ol></div>
-  <div class="warn"><h4>Watch out</h4>LINE, not MIC. MIC setting will clip hard on a line-level feed.</div>
-  <label class="chk"><input type="checkbox"> I finished Step 5 · buddy checked</label>
+  <label class="chk"><input type="checkbox"> I finished Step 4</label>
 </div>
 
 <div class="step">
-  <div class="step-h"><div class="step-n">6</div><div class="step-t">Mackie MAIN OUT R → Main Speaker #2 (audience RIGHT)</div></div>
+  <div class="step-h"><div class="step-n">5</div><div class="step-t">Mackie MAIN OUT R → Right Speaker</div></div>
   <div class="do"><h4>Do this</h4><ol>
-    <li>Long XLR cable: Mackie <b>MAIN OUT R</b> → Main Speaker #2 <b>CH1 or CH2 XLR INPUT</b>.</li>
-    <li>MIC/GTR/LINE switch → <b>LINE</b>.</li>
-    <li>Click both ends.</li>
-    <li>CH2-6 knobs to <b>0</b>. Master at <b>12 o'clock</b>.</li>
+    <li>Long XLR cable: Mackie <b>MAIN OUT R</b> → Right Speaker <b>CH1 XLR INPUT</b>.</li>
+    <li>CH1 switch → <b>LINE</b>.</li>
+    <li>CH2–6 knobs to <b>0</b>. Master at <b>12 o'clock</b>.</li>
   </ol></div>
-  <div class="warn"><h4>Watch out</h4>If you only hear one side, check that BOTH Mackie MAIN OUT L AND R are plugged in, and both column speaker master knobs are up.</div>
-  <label class="chk"><input type="checkbox"> I finished Step 6 · buddy checked</label>
+  <label class="chk"><input type="checkbox"> I finished Step 5</label>
+</div>
+
+<div class="step">
+  <div class="step-h"><div class="step-n">6</div><div class="step-t">Mackie MONO OUT → Center Speaker</div></div>
+  <div class="do"><h4>Do this</h4><ol>
+    <li>XLR or 1/4" cable (whichever matches your center speaker): Mackie <b>MONO OUT</b> (1/4" jack just below MAIN OUT, next to the MONO knob) → Center Speaker <b>XLR</b> or <b>1/4" LINE IN</b>.</li>
+    <li>Set the MONO knob on the Mackie to about <b>12 o'clock</b> (it controls the center feed level).</li>
+    <li>Center Speaker: input switch to <b>LINE</b> if it has one. Master at <b>12 o'clock</b>.</li>
+  </ol></div>
+  <div class="warn"><h4>Watch out</h4>MONO OUT sums L + R. If your center speaker only has a 1/4" input, use a 1/4" cable or a 1/4"-to-XLR adapter.</div>
+  <label class="chk"><input type="checkbox"> I finished Step 6</label>
 </div>
 
 <div class="step">
   <div class="step-h"><div class="step-n">7</div><div class="step-t">Power up · in order</div></div>
   <div class="do"><h4>Do this</h4><ol>
-    <li>Confirm Mackie MAIN MIX fader is all the way <b>DOWN</b> (safety).</li>
+    <li>Mackie MAIN MIX fader all the way <b>DOWN</b> (safety).</li>
     <li>Power on Mackie.</li>
     <li>Power on Shure wireless receivers.</li>
-    <li>Power on Main Speaker #1.</li>
-    <li>Power on Main Speaker #2.</li>
-    <li>Slowly bring Mackie MAIN MIX fader up to the UNITY mark (0 dB).</li>
+    <li>Power on Left Speaker, Right Speaker, Center Speaker.</li>
+    <li>Slowly bring Mackie MAIN MIX fader up to <b>UNITY</b> (0 dB mark).</li>
   </ol></div>
-  <div class="warn"><h4>Watch out</h4>Speakers on LAST. Speakers off FIRST at the end of the show. Protects against pops.</div>
-  <label class="chk"><input type="checkbox"> I finished Step 7 · buddy checked</label>
+  <div class="warn"><h4>Watch out</h4>Speakers on LAST. Speakers off FIRST at the end. Protects against pops.</div>
+  <label class="chk"><input type="checkbox"> I finished Step 7</label>
 </div>
 
 <div class="step">
   <div class="step-h"><div class="step-n">8</div><div class="step-t">Sound check · one at a time</div></div>
   <div class="do"><h4>Do this</h4><ol>
-    <li>Un-mute Mackie CH 1 (wireless #1). Have actor speak. Confirm sound in BOTH columns.</li>
-    <li>Repeat for CH 2, 3, 4, 5 — one at a time.</li>
-    <li>Speak into the SM57. Confirm in both columns.</li>
-    <li>Play 10 seconds of walk-in music. Confirm both columns, comfortable level.</li>
+    <li>Un-mute Mackie CH 1. Have actor speak. Confirm sound in LEFT, RIGHT, and CENTER.</li>
+    <li>Repeat for CH 2, 3, 4, 5.</li>
+    <li>Play 10 seconds of walk-in music. Confirm all 3 speakers.</li>
     <li>Mute everything that isn't actively live.</li>
   </ol></div>
-  <label class="chk"><input type="checkbox"> I finished Step 8 · buddy checked · ready for showtime</label>
+  <label class="chk"><input type="checkbox"> I finished Step 8 · ready for showtime</label>
 </div>
 
 <div class="step">
   <div class="step-h"><div class="step-n">!</div><div class="step-t">If something doesn't work</div></div>
   <div class="do"><h4>Check first</h4><ul>
-    <li><b>No sound at all:</b> Mackie MAIN MIX fader up? Speaker master knob up? Speaker switched ON?</li>
-    <li><b>Only one side:</b> Both MAIN OUT L and R plugged? Both speakers powered? Speaker master knobs up?</li>
+    <li><b>No sound at all:</b> Mackie MAIN MIX fader up? Speakers powered? Speaker master knobs up?</li>
+    <li><b>Only L or only R:</b> Both MAIN OUT L and R plugged into their speakers? Both speakers on?</li>
+    <li><b>Center silent but L/R working:</b> Mackie MONO knob up? Center speaker cable seated? Switch on LINE?</li>
     <li><b>One mic silent:</b> Pack battery. Pack un-muted. RF+AUDIO lights on receiver. Mackie channel fader up, MUTE off.</li>
-    <li><b>Clipping/distortion:</b> Back off Mackie channel GAIN knob. If speaker clip light flashes, lower Mackie MAIN MIX a hair.</li>
-    <li><b>Feedback:</b> Pull down the offending channel fader. Move the mic away from the speaker face.</li>
+    <li><b>Clipping/distortion:</b> Back off Mackie channel GAIN. If speaker clip light flashes, lower Mackie MAIN MIX a hair.</li>
+    <li><b>Feedback:</b> Pull down the offending channel fader. Move the mic away from any speaker face.</li>
   </ul></div>
 </div>
 
